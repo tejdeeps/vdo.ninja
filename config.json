@@ -10,9 +10,8 @@
      "proaudio": "",
      "stereo": "",
      "autostart": "",
-     "backchannel": "",
+     "backchannel": "1",
      "reconnect": "",
-     "broadcast":"",
      "directoronly":""
    }
  }
