@@ -12,6 +12,7 @@
      "autostart": "",
      "backchannel": "",
      "reconnect": "",
-     "broadcast":""
+     "broadcast":"",
+     "directoronly":""
    }
  }
