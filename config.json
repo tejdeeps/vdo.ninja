@@ -1,38 +1,28 @@
-
-
 {
-  "base": "https://stream.tejislive.com/",
-  "params": {
-    "room": "tejislive",
-    "do": "",
-    "s": "",
-    "remote": "",
-    "sl": "",
-    "sas": "",
-    "q": "",
-    "chunked": "500",
-    "comp": "",
-    "np": "",
-    "m": "",
-    "g": "0"
-  }
-}
-
-
-// {
-//   "base": "https://stream.tejislive.com/",
-//   "params": {
-//     "room": "tejislive",
-//     "webcam": "",
-//     "facingMode": "environment",
-//     "codec": "h264",
-//     "quality": "720",
-//     "bitrate": "2200",
-//     "maxbitrate": "2800",
-//     "proaudio": "",
-//     "stereo": "",
-//     "autostart": "",
-//     "backchannel": "",
-//     "reconnect": ""
-//   }
-// }
+   "base": "https://stream.tejislive.com/",
+   "params": {
+     "room": "tejislive",
+     "webcam": "",
+     "facingMode": "environment",
+     "codec": "h264",
+     "quality": "720",
+     "bitrate": "2200",
+     "maxbitrate": "2800",
+     "proaudio": "",
+     "stereo": "",
+     "autostart": "",
+     "backchannel": "",
+     "reconnect": "",
+      "do": "",
+      "s": "",
+      "remote": "",
+      "sl": "",
+      "sas": "",
+      "q": "",
+      "chunked": "500",
+      "comp": "",
+      "np": "",
+      "m": "",
+      "g": "0"
+   }
+ }
