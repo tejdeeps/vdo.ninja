@@ -83,6 +83,8 @@ url += "&" + key + "=" + encodeURIComponent(value);
 }
 
 /* load iframe */
+alert("Final Camera URL:\n\n" + url);
+
 
 document.getElementById("streamFrame").src = url;
 
