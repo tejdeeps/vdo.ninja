@@ -6,7 +6,7 @@
     "webcam": "",
     "facingMode": "environment",
     "codec": "h264",
-    "quality": "1080",
+    "quality": "720",
     "fps": "60",
     "bitrate": "2200",
     "maxbitrate": "2800",
