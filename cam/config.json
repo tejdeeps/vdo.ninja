@@ -1,6 +1,7 @@
 {
   "base": "https://stream.tejislive.com/",
   "params": {
+    "group": "tejislive",
     "webcam": "",
     "facingMode": "environment",
     "codec": "h264",
@@ -12,6 +13,9 @@
     "autostart": "",
     "cleanoutput": "",
     "selfpreview": "",
+    "novideo": "",
+    "noaudio": "",
+    "backchannel": "",
     "reconnect": ""
   }
 }
