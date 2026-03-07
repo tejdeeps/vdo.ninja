@@ -23,10 +23,19 @@ function randomID() {
 
 const host = window.location.hostname.replace(/\./g,'-');
 const path = window.location.pathname.replace(/\//g,'-');
-
 const rand = Math.random().toString(36).substring(2,10);
 
 return host + path + "-" + rand;
+
+}
+
+/* random URI-safe name */
+
+function randomName(pushID){
+
+const rand = Math.random().toString(36).substring(2,8);
+
+return pushID + "-cam-" + rand;
 
 }
 
@@ -36,20 +45,30 @@ const params = new URLSearchParams(window.location.search);
 
 let pushID = params.get("push");
 
-/* generate random if missing */
+/* generate push if missing */
 
 if(!pushID){
 pushID = randomID();
 }
+
+/* generate name */
+
+const nameID = randomName(pushID);
 
 /* load config */
 
 const response = await fetch("../config.json");
 const config = await response.json();
 
+/* build base URL */
+
 let url = config.base + "?push=" + encodeURIComponent(pushID);
 
-/* append parameters */
+/* add generated name */
+
+url += "&name=" + encodeURIComponent(nameID);
+
+/* append parameters from config */
 
 for(const key in config.params){
 
