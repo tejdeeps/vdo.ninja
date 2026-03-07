@@ -19,6 +19,12 @@ allow="camera; microphone; autoplay; fullscreen">
 
 <script>
 
+function sanitizeID(id){
+
+return id.replace(/[^a-zA-Z0-9]/g, "_");
+
+}
+
 function randomID() {
 
 const host = window.location.hostname.replace(/\./g,'-');
@@ -50,6 +56,7 @@ let pushID = params.get("push");
 if(!pushID){
 pushID = randomID();
 }
+pushID = sanitizeID(pushID);
 
 /* generate name */
 
@@ -66,7 +73,7 @@ let url = config.base + "?push=" + encodeURIComponent(pushID);
 
 url += "&view=" + encodeURIComponent(pushID);
 
-
+/* add generated name */
 
 url += "&name=" + encodeURIComponent(nameID);
 
@@ -86,7 +93,6 @@ url += "&" + key + "=" + encodeURIComponent(value);
 
 /* load iframe */
 console.log("Final Camera URL:\n\n" + url);
-
 
 document.getElementById("streamFrame").src = url;
 
