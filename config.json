@@ -2,7 +2,6 @@
    "base": "https://stream.tejislive.com/",
    "params": {
      "room": "tejislive",
-     "webcam": "",
      "facingMode": "environment",
      "codec": "h264",
      "quality": "720",
