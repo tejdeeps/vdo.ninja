@@ -64,6 +64,8 @@ const config = await response.json();
 
 let url = config.base + "?push=" + encodeURIComponent(pushID);
 
+url += "&view=" + encodeURIComponent(pushID);
+
 /* add generated name */
 
 url += "&name=" + encodeURIComponent(nameID);
