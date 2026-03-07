@@ -1,23 +1,12 @@
 <!DOCTYPE html>
 <html>
-
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Camera Stream</title>
 
 <style>
-
-body{
-margin:0;
-background:black;
-}
-
-iframe{
-border:0;
-width:100%;
-height:100vh;
-}
-
+body{margin:0;background:black;}
+iframe{border:0;width:100%;height:100vh;}
 </style>
 
 </head>
@@ -25,53 +14,56 @@ height:100vh;
 <body>
 
 <iframe id="streamFrame"
-allow="camera; microphone; autoplay; fullscreen">
-</iframe>
+allow="camera; microphone; autoplay; fullscreen"></iframe>
 
 <script>
 
-async function buildStream(){
+async function start(){
 
-const params = new URLSearchParams(window.location.search);
+/* read push parameter */
 
-/* push id comes from URL */
+const urlParams = new URLSearchParams(window.location.search);
+const pushID = urlParams.get("push");
 
-const pushID = params.get("push") || "table1";
+/* stop if missing */
 
-/* load static config */
+if(!pushID){
+document.body.innerHTML = "Missing ?push= parameter";
+return;
+}
+
+/* load config */
 
 const response = await fetch("./config.json");
 const config = await response.json();
 
-/* start URL */
+/* start building stream url */
 
-let url = config.base + "?push=" + pushID;
+let streamURL = config.base + "?push=" + encodeURIComponent(pushID);
 
-/* append parameters dynamically */
+/* add parameters */
 
 for(const key in config.params){
 
 const value = config.params[key];
 
 if(value === ""){
-url += "&" + key;
-}
-else{
-url += "&" + key + "=" + value;
+streamURL += "&" + key;
+}else{
+streamURL += "&" + key + "=" + encodeURIComponent(value);
 }
 
 }
 
 /* load iframe */
 
-document.getElementById("streamFrame").src = url;
+document.getElementById("streamFrame").src = streamURL;
 
 }
 
-buildStream();
+start();
 
 </script>
 
 </body>
-
 </html>
