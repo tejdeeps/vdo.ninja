@@ -1,0 +1,20 @@
+{
+  "base": "https://stream.tejislive.com/",
+  "params": {
+    "room": "tejislive",
+    "password": "TTlive",
+    "webcam": "",
+    "facingMode": "environment",
+    "codec": "h264",
+    "quality": "1080",
+    "fps": "60",
+    "bitrate": "2200",
+    "maxbitrate": "2800",
+    "proaudio": "",
+    "stereo": "",
+    "autostart": "",
+    "cleanoutput": "",
+    "backchannel": "",
+    "reconnect": ""
+  }
+}
